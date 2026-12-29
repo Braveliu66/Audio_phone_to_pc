@@ -13,9 +13,11 @@ namespace fs = std::filesystem;
 
 constexpr UINT WM_NOTIFYICON = WM_APP + 1;
 constexpr UINT WM_CONNECTDEVICE = WM_APP + 2;
-constexpr UINT WM_CONNECTION_CLOSED = WM_APP + 3;
-constexpr UINT WM_RECOVERDEVICE = WM_APP + 4;
+constexpr UINT WM_DEVICE_EVENT = WM_APP + 3;
+constexpr UINT WM_AUDIO_CHANGED = WM_APP + 4;
 constexpr UINT WM_APPLY_LANGUAGE = WM_APP + 5;
+constexpr UINT WM_PANEL_REFRESH = WM_APP + 6;
+constexpr UINT WM_PANEL_MENU = WM_APP + 7;
 
 enum class LanguageMode
 {
@@ -28,12 +30,8 @@ HINSTANCE g_hInst;
 HWND g_hWnd;
 HWND g_hWndXaml;
 Canvas g_xamlCanvas = nullptr;
-Flyout g_xamlFlyout = nullptr;
 MenuFlyout g_xamlMenu = nullptr;
 FocusState g_menuFocusState = FocusState::Unfocused;
-DevicePicker g_devicePicker = nullptr;
-std::unordered_map<std::wstring, std::pair<DeviceInformation, AudioPlaybackConnection>> g_audioPlaybackConnections;
-std::unordered_set<std::wstring> g_recoveringDevices;
 HICON g_hIconLight = nullptr;
 HICON g_hIconDark = nullptr;
 NOTIFYICONDATAW g_nid = {
@@ -54,10 +52,7 @@ LanguageMode g_languageMode = LanguageMode::System;
 bool g_isMenuOpen = false;
 bool g_languageRefreshPending = false;
 std::vector<std::wstring> g_lastDevices;
-std::unordered_map<std::wstring, uint32_t> g_retryCounts;
-std::unordered_set<std::wstring> g_manualDisconnectDevices;
 
 #include "Util.hpp"
 #include "I18n.hpp"
-#include "SettingsUtil.hpp"
 #include "Direct2DSvg.hpp"

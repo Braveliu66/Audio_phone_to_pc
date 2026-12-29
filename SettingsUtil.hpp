@@ -105,9 +105,9 @@ void SaveSettings()
 		}
 
 		JsonArray lastDevices;
-		for (const auto& i : g_audioPlaybackConnections)
+		for (const auto& id : g_connections.DesiredIds())
 		{
-			lastDevices.Append(JsonValue::CreateStringValue(i.first));
+			lastDevices.Append(JsonValue::CreateStringValue(id));
 		}
 		jsonObj.Insert(L"lastDevices", lastDevices);
 

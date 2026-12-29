@@ -11,6 +11,7 @@
 
 // Windows Header Files
 #define WIN32_LEAN_AND_MEAN             // Exclude rarely-used stuff from Windows headers
+#define NOMINMAX
 #include <windows.h>
 #include <windowsx.h>
 #include <commctrl.h>
@@ -30,6 +31,8 @@
 #include <unordered_set>
 #include <vector>
 #include <filesystem>
+#include <algorithm>
+#include <cmath>
 
 // wil
 #ifndef _DEBUG
@@ -56,5 +59,9 @@
 #include <winrt/Windows.UI.Xaml.Hosting.h>
 #include <windows.ui.xaml.hosting.desktopwindowxamlsource.h>
 #include <winrt/Windows.UI.Xaml.Markup.h>
+#include <winrt/Windows.UI.Xaml.Automation.h>
+#include <winrt/Windows.UI.Xaml.Media.h>
+#include <winrt/Windows.UI.Xaml.Media.Animation.h>
+#include <winrt/Windows.UI.Text.h>
 
 #endif //PCH_H

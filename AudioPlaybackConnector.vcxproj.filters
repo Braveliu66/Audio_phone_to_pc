@@ -18,6 +18,15 @@
     <ClInclude Include="targetver.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Connections.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="AudioOutput.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="TrayPanel.hpp">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="AudioPlaybackConnector.h">
       <Filter>Header Files</Filter>
     </ClInclude>
